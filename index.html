@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My CV - Siam Bin Amin</title>
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f5f7fa;
+      color: #333;
+      line-height: 1.6;
+    }
+    header {
+      background: #003366;
+      color: #fff;
+      padding: 30px 20px;
+      text-align: center;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 2.5em;
+    }
+    header p {
+      margin: 5px 0 0;
+      font-size: 1.2em;
+    }
+    .container {
+      width: 90%;
+      max-width: 1000px;
+      margin: 20px auto;
+      background: #fff;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+    h2 {
+      color: #003366;
+      border-bottom: 2px solid #003366;
+      padding-bottom: 5px;
+      margin-bottom: 15px;
+    }
+    .photos {
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+    .photos img {
+      width: 30%;
+      border-radius: 10px;
+      object-fit: cover;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    }
+    ul {
+      margin: 0;
+      padding-left: 20px;
+    }
+    .skills-group {
+      margin-bottom: 15px;
+    }
+    .download-btn {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 12px 20px;
+      background: #003366;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 6px;
+      font-weight: bold;
+    }
+    .download-btn:hover {
+      background: #0055aa;
+    }
+    footer {
+      text-align: center;
+      padding: 20px;
+      margin-top: 20px;
+      background: #003366;
+      color: #fff;
+      font-size: 0.9em;
+    }
+    .social-links {
+      margin-top: 10px;
+    }
+    .social-links a {
+      text-decoration: none;
+      color: #fff;
+      font-size: 24px;
+      margin: 0 12px;
+      transition: 0.3s;
+    }
+    .social-links a:hover {
+      color: #00aced; /* hover effect */
+      transform: scale(1.2);
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Siam Bin Amin</h1>
+  <p>Mechanical Engineer | Aspiring Professional</p>
+</header>
+
+<div class="container">
+  
+  <h2>Photos</h2>
+<div class="photos">
+  <img src="photo1.jpg" alt="Photo 1" class="clickable-photo">
+  <img src="photo2.jpg" alt="Photo 2" class="clickable-photo">
+  <img src="photo3.jpg" alt="Photo 3" class="clickable-photo">
+</div>
+
+<!-- Lightbox overlay -->
+<div id="lightbox" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; 
+    background:rgba(0,0,0,0.8); justify-content:center; align-items:center; z-index:1000;">
+  <span id="close" style="position:absolute; top:20px; right:40px; color:#fff; font-size:40px; cursor:pointer;">&times;</span>
+  <img id="lightbox-img" src="" style="max-width:90%; max-height:90%; border-radius:10px;">
+</div>
+
+<script>
+  const photos = document.querySelectorAll('.clickable-photo');
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightbox-img');
+  const closeBtn = document.getElementById('close');
+
+  photos.forEach(photo => {
+    photo.addEventListener('click', () => {
+      lightbox.style.display = 'flex';
+      lightboxImg.src = photo.src;
+    });
+  });
+
+  closeBtn.addEventListener('click', () => {
+    lightbox.style.display = 'none';
+  });
+
+  // Close when clicking outside the image
+  lightbox.addEventListener('click', e => {
+    if(e.target === lightbox) {
+      lightbox.style.display = 'none';
+    }
+  });
+</script>
+
+  <h2>Work Experience</h2>
+  <ul>
+    <li><b>Maintenance Engineer, KAFCO</b>  
+        Supervising workshop operations including insulation, valve shop, machine shop and welding.</li>
+    <li><b>Officer – Engineering, Healthcare Pharmaceuticals Limited </b>  
+        Supervised operation & maintenance of water systems, HVAC, and laboratory equipment. Ensured preventive, breakdown & corrective maintenance with cost-effective solutions. Prepared engineering documentation as per SOPs & cGMP standards.</li>
+    <li><b>Internship, United Ashuganj Energy Ltd.</b>  
+        Learned mechanical maintenance of turbines, compressors, electrical systems, SCADA operations, substations, and water treatment plants.</li>
+  </ul>
+
+  <h2>Education</h2>
+  <ul>
+    <li><b>BSc in Mechanical Engineering</b>, Bangladesh University of Engineering & Technology (BUET), 2024</li>
+  </ul>
+
+  <h2>Skills</h2>
+  <div class="skills-group">
+    <b>Programming Languages:</b> MATLAB, C, Python, HTML
+  </div>
+  <div class="skills-group">
+    <b>CAD Software:</b> AutoCAD, SolidWorks
+  </div>
+  <div class="skills-group">
+    <b>Documentation Software:</b> MS Excel, MS Word, MS PowerPoint
+  </div>
+  <div class="skills-group">
+    <b>Simulation Tools:</b> MATLAB Simulink, ANSYS
+  </div>
+  <div class="skills-group">
+    <b>Other Software:</b> IBM Maximo, SAP & ARIBA, Tecplot, OriginPro
+  </div>
+  <div class="skills-group">
+    <b>Soft Skills:</b> Communication, Management, Leadership, Negotiation, Analytical Skills
+  </div>
+
+  <a href="SIAM BIN AMIN _ Professional CV.pdf" class="download-btn" download>Download CV (PDF)</a>
+
+</div>
+
+<footer>
+  &copy; 2025 Siam Bin Amin
+  <div class="social-links">
+    <a href="https://www.linkedin.com/in/siam-bin-amin-137005208/" target="_blank"><i class="fab fa-linkedin"></i></a>
+    <a href="https://www.facebook.com/siam.binamin.9/" target="_blank"><i class="fab fa-facebook"></i></a>
+    <a href="https://www.instagram.com/kopman66/" target="_blank"><i class="fab fa-instagram"></i></a>
+    <a href="mailto:siam18.me.buet@gmail.com"><i class="fas fa-envelope"></i></a>
+  </div>
+</footer>
+
+</body>
+</html>
